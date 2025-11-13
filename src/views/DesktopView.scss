@@ -1,0 +1,129 @@
+.desktop-view {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9ff;
+  position: relative;
+
+  /* Gradients only on content area for quote step */
+  &__content--quote {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle at 50% 50%, rgba(200, 220, 255, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 100px;
+      right: 0;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle at 50% 50%, rgba(220, 200, 255, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+
+    /* Plans layout uses full width */
+    &--plans {
+      grid-template-columns: 1fr;
+      justify-items: stretch;
+      padding: 0;
+    }
+  }
+
+  &__image {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  &__image-img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 1.5rem;
+    object-fit: cover;
+    height: 450px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  &__form-container {
+    display: flex;
+    justify-content: center;
+
+    /* Full width for plans section */
+    &--plans {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__content--quote {
+      &::before {
+        width: 150px;
+        height: 150px;
+        top: 100px;
+        left: -30px;
+      }
+
+      &::after {
+        width: 150px;
+        height: 150px;
+        bottom: 200px;
+        right: -30px;
+      }
+    }
+
+    &__content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.5rem;
+
+      &--plans {
+        padding: 0;
+      }
+    }
+
+    &__image {
+      display: flex;
+      justify-content: center;
+      order: -1;
+    }
+
+    &__image-img {
+      width: 280px;
+      height: 280px;
+      max-width: 100%;
+    }
+
+    &__form-container--plans {
+      max-width: 100%;
+    }
+  }
+}

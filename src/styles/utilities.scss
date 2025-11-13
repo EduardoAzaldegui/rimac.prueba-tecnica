@@ -1,0 +1,114 @@
+@use 'variables' as *;
+
+
+// Flexbox utilities
+.flex {
+  display: flex;
+
+  &--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  &--between {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &--column {
+    flex-direction: column;
+  }
+
+  &--gap-sm {
+    gap: $spacing-sm;
+  }
+
+  &--gap-md {
+    gap: $spacing-md;
+  }
+
+  &--gap-lg {
+    gap: $spacing-lg;
+  }
+}
+
+// Text utilities
+.text {
+  &--center {
+    text-align: center;
+  }
+
+  &--small {
+    font-size: $font-size-sm;
+  }
+
+  &--muted {
+    color: $color-text-light;
+  }
+
+  &--bold {
+    font-weight: $font-weight-bold;
+  }
+
+  &--link {
+    color: $color-primary;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}
+
+// Margin utilities
+.m {
+  &--0 {
+    margin: 0;
+  }
+  &--sm {
+    margin: $spacing-sm;
+  }
+  &--md {
+    margin: $spacing-md;
+  }
+  &--lg {
+    margin: $spacing-lg;
+  }
+}
+
+.mt {
+  &--sm {
+    margin-top: $spacing-sm;
+  }
+  &--md {
+    margin-top: $spacing-md;
+  }
+  &--lg {
+    margin-top: $spacing-lg;
+  }
+}
+
+.mb {
+  &--sm {
+    margin-bottom: $spacing-sm;
+  }
+  &--md {
+    margin-bottom: $spacing-md;
+  }
+  &--lg {
+    margin-bottom: $spacing-lg;
+  }
+}
+
+// Padding utilities
+.p {
+  &--0 {
+    padding: 0;
+  }
+  &--sm {
+    padding: $spacing-sm;
+  }
+  &--md {
+    padding: $spacing-md;
+  }
+  &--lg {
+    padding: $spacing-lg;
+  }
+}

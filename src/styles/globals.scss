@@ -1,0 +1,63 @@
+@use 'variables' as *;
+@use './reset';
+@use './utilities';
+
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+// BEM Utilities
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat($grid-columns, 1fr);
+  gap: $grid-gutter;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+  }
+}
+
+// Ant Design overrides
+:global(.ant-select) {
+  width: 100%;
+}
+
+:global(.ant-input),
+:global(.ant-input-number) {
+  width: 100%;
+  border-radius: $radius-md;
+}
+
+:global(.ant-btn) {
+  border-radius: $radius-full;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &.ant-btn-primary {
+    background-color: $color-primary;
+    border-color: $color-primary;
+
+    &:hover {
+      background-color: $color-primary-light;
+      border-color: $color-primary-light;
+    }
+  }
+}
+
+:global(.ant-checkbox-wrapper) {
+  color: $color-text-dark;
+}
